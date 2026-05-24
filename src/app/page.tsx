@@ -1,26 +1,25 @@
 import { HeroSection } from "@/components/ui/horizon-hero-section";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Zap, Shield, Package } from "lucide-react";
 
-const features = [
+const categoryCards = [
   {
-    title: "Quick Setup",
-    desc: "Pop-up in under 10 minutes with no tools required.",
+    title: "Doomsday",
+    desc: "Fortified shelters and container homes engineered for off-grid survival and extreme conditions.",
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
+    href: "/categories/doomsday",
+  },
+  {
+    title: "Pop Up",
+    desc: "Lightweight structures that deploy in minutes — perfect for camping, events, and the outdoors.",
     img: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&h=400&fit=crop",
-    icon: Zap,
+    href: "/categories/popup",
   },
   {
-    title: "Durable Materials",
-    desc: "Weather-resistant fabrics and sturdy aluminium frames built to last.",
-    img: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=400&fit=crop",
-    icon: Shield,
-  },
-  {
-    title: "Portable Design",
-    desc: "Fits in a standard car trunk — perfect for camping or events.",
-    img: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?w=600&h=400&fit=crop",
-    icon: Package,
+    title: "Luxury",
+    desc: "Premium prefabricated homes with high-end finishes and modern design for elevated living.",
+    img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop",
+    href: "/categories/luxury",
   },
 ];
 
@@ -48,7 +47,7 @@ export default function Home() {
       {/* 3D Hero */}
       <HeroSection />
 
-      {/* CTA section — generous space, editorial pacing */}
+      {/* CTA section */}
       <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-28 pb-24 px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <h2
@@ -62,62 +61,52 @@ export default function Home() {
           >
             Peace of Mind in Uncertain Times
           </h2>
-          <p className="text-base mb-12" style={{ color: "#708090", lineHeight: "1.7", maxWidth: "50ch", margin: "0 auto 3rem" }}>
+          <p className="text-base" style={{ color: "#708090", lineHeight: "1.7", maxWidth: "50ch", margin: "0 auto" }}>
             Prefabricated pop-up houses that unfold in minutes. Browse our
             curated collection and start your next adventure today.
           </p>
-          <Link href="/products">
-            <Button
-              size="lg"
-              className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-medium text-base px-10 py-6 rounded-none tracking-wide uppercase"
-            >
-              Explore Pop-Up Houses
-            </Button>
-          </Link>
         </div>
       </section>
 
-      {/* Feature cards — tighter spacing, compressed rhythm */}
+      {/* Shop — category cards */}
       <section className="relative z-20 bg-gray-950/85 backdrop-blur-sm pt-16 pb-20 px-6">
         <div className="max-w-6xl mx-auto">
           <p
             className="text-center mb-14 text-xs tracking-[0.08em] uppercase font-mono"
             style={{ color: "#708090" }}
           >
-            Why Chelle Shock
+            Shop
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {features.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div
-                  key={f.title}
-                  className="bg-white/5 border border-white/[0.08] overflow-hidden hover:border-[#FF6633]/30 transition-colors group"
-                >
+            {categoryCards.map((c) => (
+              <Link key={c.title} href={c.href} className="group">
+                <div className="bg-white/5 border border-white/[0.08] overflow-hidden hover:border-[#FF6633]/30 transition-colors">
                   <div className="relative overflow-hidden h-48">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={f.img}
-                      alt={f.title}
+                      src={c.img}
+                      alt={c.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <Icon className="w-5 h-5" style={{ color: "#FF6633" }} />
-                      <h3 className="text-lg font-medium" style={{ color: "#F0E6D6", letterSpacing: "-0.01em" }}>{f.title}</h3>
-                    </div>
-                    <p className="text-sm" style={{ color: "#708090", lineHeight: "1.6" }}>{f.desc}</p>
+                    <h3 className="text-lg font-medium mb-2" style={{ color: "#F0E6D6", letterSpacing: "-0.01em" }}>
+                      {c.title}
+                    </h3>
+                    <p className="text-sm mb-4" style={{ color: "#708090", lineHeight: "1.6" }}>{c.desc}</p>
+                    <span className="text-sm font-medium uppercase tracking-wide" style={{ color: "#FF6633" }}>
+                      Browse Collection
+                    </span>
                   </div>
                 </div>
-              );
-            })}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials — generous spacing, release after compression */}
+      {/* Testimonials */}
       <section className="relative z-20 bg-black/80 backdrop-blur-sm pt-28 pb-24 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <p
@@ -141,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final CTA — tight, compressed, deliberate tension */}
+      {/* Final CTA */}
       <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-20 pb-20 px-6 text-center border-t border-white/[0.08]">
         <div className="max-w-2xl mx-auto">
           <h2
@@ -158,7 +147,7 @@ export default function Home() {
           <p className="text-sm mb-10" style={{ color: "#708090", lineHeight: "1.6" }}>
             Free shipping on orders over $500. 30-day hassle-free returns.
           </p>
-          <Link href="/products">
+          <Link href="/categories/doomsday">
             <Button
               size="lg"
               variant="outline"

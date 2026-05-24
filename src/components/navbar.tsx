@@ -7,7 +7,9 @@ import { ShoppingBag } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Shop" },
+  { href: "/categories/doomsday", label: "Doomsday" },
+  { href: "/categories/popup", label: "Pop Up" },
+  { href: "/categories/luxury", label: "Luxury" },
 ];
 
 export function Navbar() {
@@ -35,18 +37,18 @@ export function Navbar() {
             key={link.href}
             href={link.href}
             className={`text-sm font-medium transition-colors ${
-              pathname === link.href
-                ? "text-cyan-400"
+              pathname === link.href || pathname.startsWith(link.href + "/")
+                ? "text-[#FF6633]"
                 : "text-gray-300 hover:text-white"
             }`}
           >
             {link.label}
           </Link>
         ))}
-        <Link href="/products">
+        <Link href="/categories/doomsday">
           <Button
             size="sm"
-            className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold"
+            className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-semibold rounded-none"
           >
             <ShoppingBag className="w-4 h-4 mr-1" />
             Shop Now

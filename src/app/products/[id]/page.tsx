@@ -29,7 +29,7 @@ export default async function ProductDetail({
     <div className="min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4">
       <div className="max-w-5xl mx-auto">
         <Link
-          href="/products"
+          href={`/categories/${product.category}`}
           className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -58,7 +58,7 @@ export default async function ProductDetail({
               <ul className="space-y-2 mb-8">
                 {product.details.map((detail) => (
                   <li key={detail} className="flex items-center gap-2 text-sm text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-[#FF6633] shrink-0" />
                     {detail}
                   </li>
                 ))}
@@ -66,14 +66,14 @@ export default async function ProductDetail({
             </div>
 
             <div className="border-t border-white/10 pt-6">
-              <p className="text-4xl font-bold text-cyan-400 mb-6">
+              <p className="text-4xl font-bold text-[#FF6633] mb-6">
                 ${product.price.toLocaleString()}
               </p>
               <div className="flex gap-4">
                 <Link href={`/checkout?productId=${product.id}`} className="flex-1">
                   <Button
                     size="lg"
-                    className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-base"
+                    className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold text-base"
                   >
                     Proceed to Checkout
                   </Button>
