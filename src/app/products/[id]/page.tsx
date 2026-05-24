@@ -1,0 +1,91 @@
+import { notFound } from "next/navigation";
+import { getProduct, products } from "@/lib/products";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { CheckCircle, ArrowLeft } from "lucide-react";
+
+export function generateStaticParams() {
+  return products.map((p) => ({ id: p.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = getProduct(id);
+  return {
+    title: product ? `${product.name} — Chelle Shock` : "Not Found",
+  };
+}
+
+export default async function ProductDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const product = getProduct(id);
+  if (!product) notFound();
+
+  return (
+    <div className="min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4">
+      <div className="max-w-5xl mx-auto">
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-8 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Shop
+        </Link>
+
+        <div className="flex flex-col md:flex-row gap-10">
+          {/* Image */}
+          <div className="w-full md:w-1/2 rounded-2xl overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-80 md:h-full object-cover"
+            />
+          </div>
+
+          {/* Details */}
+          <div className="flex-1 flex flex-col justify-between">
+            <div>
+              <h1 className="text-3xl font-bold mb-3">{product.name}</h1>
+              <p className="text-gray-400 text-base leading-relaxed mb-6">
+                {product.description}
+              </p>
+
+              <ul className="space-y-2 mb-8">
+                {product.details.map((detail) => (
+                  <li key={detail} className="flex items-center gap-2 text-sm text-gray-300">
+                    <CheckCircle className="w-4 h-4 text-cyan-400 shrink-0" />
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border-t border-white/10 pt-6">
+              <p className="text-4xl font-bold text-cyan-400 mb-6">
+                ${product.price.toLocaleString()}
+              </p>
+              <div className="flex gap-4">
+                <Link href={`/checkout?productId=${product.id}`} className="flex-1">
+                  <Button
+                    size="lg"
+                    className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-base"
+                  >
+                    Proceed to Checkout
+                  </Button>
+                </Link>
+              </div>
+              <p className="text-xs text-gray-500 mt-3 text-center">
+                Free shipping on this order · 30-day returns
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
