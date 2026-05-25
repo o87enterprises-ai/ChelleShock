@@ -48,7 +48,7 @@ export default function Home() {
       <HeroSection />
 
       {/* CTA section */}
-      <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-28 pb-24 px-6 text-center">
+      <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-16 pb-14 px-4 md:pt-28 md:pb-24 md:px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <h2
             className="font-light mb-8"
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       {/* Shop — category cards */}
-      <section className="relative z-20 bg-gray-950/85 backdrop-blur-sm pt-16 pb-20 px-6">
+      <section className="relative z-20 bg-gray-950/85 backdrop-blur-sm pt-12 pb-14 px-4 md:pt-16 md:pb-20 md:px-6">
         <div className="max-w-6xl mx-auto">
           <p
             className="text-center mb-14 text-xs tracking-[0.08em] uppercase font-mono"
@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="relative z-20 bg-black/80 backdrop-blur-sm pt-28 pb-24 px-6">
+      <section className="relative z-20 bg-black/80 backdrop-blur-sm pt-16 pb-14 px-4 md:pt-28 md:pb-24 md:px-6">
         <div className="max-w-5xl mx-auto text-center">
           <p
             className="text-xs tracking-[0.08em] uppercase font-mono mb-16"
@@ -131,7 +131,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-20 pb-20 px-6 text-center border-t border-white/[0.08]">
+      <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-14 pb-14 px-4 md:pt-20 md:pb-20 md:px-6 text-center border-t border-white/[0.08]">
         <div className="max-w-2xl mx-auto">
           <h2
             className="font-light mb-5"

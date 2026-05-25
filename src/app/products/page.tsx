@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4">
+    <div className="min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-3">Pop-Up Houses & Shelters</h1>

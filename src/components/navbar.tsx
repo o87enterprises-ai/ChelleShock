@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -14,47 +15,86 @@ const navLinks = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-black/40 backdrop-blur-md border-b border-white/10">
-      <Link href="/" className="flex items-center gap-2 group">
-        <span
-          className="font-black text-xl uppercase tracking-tight"
-          style={{
-            background: "linear-gradient(135deg, #00ffcc, #ff006e)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          Chelle Shock
-        </span>
-      </Link>
-
-      <div className="flex items-center gap-6">
-        {navLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={`text-sm font-medium transition-colors ${
-              pathname === link.href || pathname.startsWith(link.href + "/")
-                ? "text-[#FF6633]"
-                : "text-gray-300 hover:text-white"
-            }`}
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md border-b border-white/10">
+      <div className="flex items-center justify-between px-4 py-3 md:px-6 md:py-4">
+        <Link href="/" className="flex items-center gap-2 group">
+          <span
+            className="font-black text-lg md:text-xl uppercase tracking-tight"
+            style={{
+              background: "linear-gradient(135deg, #00ffcc, #ff006e)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
           >
-            {link.label}
-          </Link>
-        ))}
-        <Link href="/categories/doomsday">
-          <Button
-            size="sm"
-            className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-semibold rounded-none"
-          >
-            <ShoppingBag className="w-4 h-4 mr-1" />
-            Shop Now
-          </Button>
+            Chelle Shock
+          </span>
         </Link>
+
+        {/* Desktop nav */}
+        <div className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-medium transition-colors ${
+                pathname === link.href || pathname.startsWith(link.href + "/")
+                  ? "text-[#FF6633]"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/categories/doomsday">
+            <Button
+              size="sm"
+              className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-semibold rounded-none"
+            >
+              <ShoppingBag className="w-4 h-4 mr-1" />
+              Shop Now
+            </Button>
+          </Link>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden text-white p-1"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-black/95 backdrop-blur-md border-t border-white/10 px-4 pb-4 pt-2 flex flex-col gap-3">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className={`text-base font-medium py-2 transition-colors ${
+                pathname === link.href || pathname.startsWith(link.href + "/")
+                  ? "text-[#FF6633]"
+                  : "text-gray-300"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/categories/doomsday" onClick={() => setMenuOpen(false)}>
+            <Button className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-semibold rounded-none mt-1">
+              <ShoppingBag className="w-4 h-4 mr-1" />
+              Shop Now
+            </Button>
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }

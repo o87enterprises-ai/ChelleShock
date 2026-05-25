@@ -94,13 +94,15 @@ export const products: Product[] = [
   {
     id: "5",
     name: "Modular 20ft Steel Container House",
-    price: 4999,
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+    price: 12999,
+    image: "/images/container-house/exterior-side.png",
     images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=800&h=600&fit=crop",
+      "/images/container-house/exterior-side.png",
+      "/images/container-house/exterior-front.png",
+      "/images/container-house/exterior-angle.png",
+      "/images/container-house/interior-kitchen.png",
+      "/images/container-house/interior-main.png",
+      "/images/container-house/interior-bathroom.png",
     ],
     description:
       "Prefabricated modular 20ft steel container house built for off-grid survival. Fully insulated, weatherproof, and ready for rapid deployment in any environment. Designed for long-term habitation in extreme conditions.",

@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { DoomsdayBgWrapper } from "@/components/ui/doomsday-bg-wrapper";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
@@ -45,10 +46,12 @@ export default async function CategoryPage({
   const categoryProducts = getProductsByCategory(category.slug);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4">
+    <>
+    <DoomsdayBgWrapper category={category.slug} />
+    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={category.slug === "doomsday" ? { background: "transparent" } : undefined}>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-8 md:mb-14">
           <p
             className="text-xs tracking-[0.08em] uppercase font-mono mb-4"
             style={{ color: "#708090" }}
@@ -72,7 +75,7 @@ export default async function CategoryPage({
         </div>
 
         {/* Category navigation */}
-        <div className="flex items-center justify-center gap-4 mb-12">
+        <div className="flex items-center justify-center gap-2 md:gap-4 mb-8 md:mb-12 flex-wrap">
           {categories.map((c) => (
             <Link key={c.slug} href={`/categories/${c.slug}`}>
               <Button
@@ -144,5 +147,6 @@ export default async function CategoryPage({
         )}
       </div>
     </div>
+    </>
   );
 }

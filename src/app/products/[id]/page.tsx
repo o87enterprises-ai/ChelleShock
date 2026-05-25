@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
+import { ImageGallery } from "@/components/ui/image-gallery";
 import Link from "next/link";
 import { CheckCircle, ArrowLeft } from "lucide-react";
+import { DoomsdayBgWrapper } from "@/components/ui/doomsday-bg-wrapper";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -25,33 +27,32 @@ export default async function ProductDetail({
   const product = getProduct(id);
   if (!product) notFound();
 
+  const galleryImages = product.images ?? [product.image];
+
   return (
-    <div className="min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4">
+    <>
+    <DoomsdayBgWrapper category={product.category} />
+    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={product.category === "doomsday" ? { background: "transparent" } : undefined}>
       <div className="max-w-5xl mx-auto">
         <Link
           href={`/categories/${product.category}`}
-          className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-6 md:mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Shop
         </Link>
 
-        <div className="flex flex-col md:flex-row gap-10">
-          {/* Image */}
-          <div className="w-full md:w-1/2 rounded-2xl overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-80 md:h-full object-cover"
-            />
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
+          {/* Image Gallery */}
+          <div className="w-full lg:w-1/2">
+            <ImageGallery images={galleryImages} alt={product.name} />
           </div>
 
           {/* Details */}
           <div className="flex-1 flex flex-col justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-3">{product.name}</h1>
-              <p className="text-gray-400 text-base leading-relaxed mb-6">
+              <h1 className="text-2xl md:text-3xl font-bold mb-3">{product.name}</h1>
+              <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
                 {product.description}
               </p>
 
@@ -66,7 +67,7 @@ export default async function ProductDetail({
             </div>
 
             <div className="border-t border-white/10 pt-6">
-              <p className="text-4xl font-bold text-[#FF6633] mb-6">
+              <p className="text-3xl md:text-4xl font-bold text-[#FF6633] mb-6">
                 ${product.price.toLocaleString()}
               </p>
               <div className="flex gap-4">
@@ -87,5 +88,6 @@ export default async function ProductDetail({
         </div>
       </div>
     </div>
+    </>
   );
 }
