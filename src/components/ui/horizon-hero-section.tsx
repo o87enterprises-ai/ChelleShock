@@ -10,22 +10,22 @@ const ZONES = [
   { label: "",         subtitle: "",                                          camera: { x: 0,   y: 25,  z: 300  }, lookAt: { x: 0, y: 0,   z: 0    } },
   // Bird’s‑eye view of the blast epicenter – same shot forward & backward
   { label: "DOOMSDAY", subtitle: "Bunkers, Shelters, and Hideouts",      camera: { x: 0,   y: 100, z: 0    }, lookAt: { x: 0, y: -50, z: 0    } },
-  // Higher altitude over the evergreen forest
-  { label: "POP-UP",   subtitle: "Off Grid, Bug Outs, Portables",   camera: { x: 0,   y: 35,  z: -160 }, lookAt: { x: 0, y: 10,  z: -300 } },
-  { label: "LUXURY",   subtitle: "Above the clouds, elevated living",         camera: { x: 0,   y: 200, z: -400 }, lookAt: { x: 0, y: 50,  z: -550 } },
+  // Closer, lower angle into the evergreen forest
+  { label: "POP-UP",   subtitle: "Off Grid, Bug Outs, Portables",   camera: { x: 0,   y: 15,  z: -240 }, lookAt: { x: 0, y: 5,   z: -340 } },
+  { label: "LUXURY",   subtitle: "Above the clouds, elevated living",         camera: { x: 0,   y: 120, z: -520 }, lookAt: { x: 0, y: 40,  z: -620 } },
 ];
 const TOTAL_SECTIONS = ZONES.length - 1; // 3
 
 // Scroll mapping with built‑in pauses.
 // rawProgress (0‑1) → virtualTotal (0‑3) with holds at each zone.
 const BREAKPOINTS = [
-  { rawEnd: 0.12, virtual: 0 }, // hold at Hero (zone 0)
-  { rawEnd: 0.20, virtual: 1 }, // transition 0→1 (quick rise of mushroom cloud)
-  { rawEnd: 0.35, virtual: 1 }, // hold DOOMSDAY (pause)
-  { rawEnd: 0.43, virtual: 2 }, // transition 1→2
-  { rawEnd: 0.58, virtual: 2 }, // hold POP‑UP (longer pause)
-  { rawEnd: 0.68, virtual: 3 }, // transition 2→3
-  { rawEnd: 1.0,  virtual: 3 }, // hold LUXURY (long pause)
+  { rawEnd: 0.10, virtual: 0 }, // hold at Hero (zone 0)
+  { rawEnd: 0.16, virtual: 1 }, // transition 0→1 (quick rise of mushroom cloud)
+  { rawEnd: 0.28, virtual: 1 }, // hold DOOMSDAY (pause)
+  { rawEnd: 0.33, virtual: 2 }, // transition 1→2 (fast)
+  { rawEnd: 0.55, virtual: 2 }, // hold POP‑UP (long pause — pinned)
+  { rawEnd: 0.60, virtual: 3 }, // transition 2→3 (fast)
+  { rawEnd: 1.0,  virtual: 3 }, // hold LUXURY (very long pause — pinned)
 ];
 
 function computeVirtualTotal(progress: number): number {
@@ -110,12 +110,9 @@ export function HeroSection() {
     grid.position.set(0, -25, -200);
     scene.add(grid);
 
-    // ── ZONE 0: Hero mountains (z: -50 → -220) ───────────────────────────
+    // ── ZONE 0: Hero mountains (single layer) ─────────────────────────────
     const mountainColors = [
-      { z: -60,  h: 60,  color: 0x1a1a2e, op: 1.0  },
-      { z: -110, h: 80,  color: 0x16213e, op: 0.85 },
-      { z: -160, h: 100, color: 0x0f3460, op: 0.7  },
-      { z: -220, h: 120, color: 0x533483, op: 0.5  },
+      { z: -140, h: 90, color: 0x1a1a2e, op: 0.85 },
     ];
     mountainColors.forEach(({ z, h, color, op }) => {
       const shape = new THREE.Shape();
@@ -411,7 +408,7 @@ export function HeroSection() {
       elapsed   += dt;
       const t    = elapsed;
 
-      animProgress.current += (rawProgress.current - animProgress.current) * 0.025;
+      animProgress.current += (rawProgress.current - animProgress.current) * 0.045;
 
       // Compute virtual scroll position with built-in pauses
       const virtualTotal = computeVirtualTotal(animProgress.current);
@@ -429,17 +426,17 @@ export function HeroSection() {
       const ly  = zFrom.lookAt.y + (zTo.lookAt.y - zFrom.lookAt.y) * ep;
       const lz  = zFrom.lookAt.z + (zTo.lookAt.z - zFrom.lookAt.z) * ep;
 
-      camera.position.x += (tcx + mouseX * 2 - camera.position.x) * 0.04;
-      camera.position.y += (tcy + mouseY * 1 - camera.position.y) * 0.04;
-      camera.position.z += (tcz             - camera.position.z) * 0.04;
+      camera.position.x += (tcx + mouseX * 2 - camera.position.x) * 0.08;
+      camera.position.y += (tcy + mouseY * 1 - camera.position.y) * 0.08;
+      camera.position.z += (tcz             - camera.position.z) * 0.08;
       camera.lookAt(lx, ly, lz);
 
       // ── Scene atmosphere per zone ─────────────────────────────────────
       if (idx >= 2) {
-        (scene.fog as THREE.FogExp2).density = 0.0015;
+        (scene.fog as THREE.FogExp2).density = 0.0008;
         scene.background = new THREE.Color(0x000820);
       } else if (idx >= 1) {
-        (scene.fog as THREE.FogExp2).density = 0.004 + ep * 0.003;
+        (scene.fog as THREE.FogExp2).density = 0.002 + ep * 0.001;
         scene.background = new THREE.Color(0x110300);
       } else {
         (scene.fog as THREE.FogExp2).density = 0.003;
