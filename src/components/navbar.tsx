@@ -58,6 +58,12 @@ export function Navbar() {
               Shop Now
             </Button>
           </Link>
+          <Link
+            href="/admin"
+            className="text-xs text-gray-500 hover:text-cyan-400 transition-colors border border-white/10 px-2 py-1 rounded"
+          >
+            Admin
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -92,6 +98,13 @@ export function Navbar() {
               <ShoppingBag className="w-4 h-4 mr-1" />
               Shop Now
             </Button>
+          </Link>
+          <Link
+            href="/admin"
+            onClick={() => setMenuOpen(false)}
+            className="text-sm text-gray-500 hover:text-cyan-400 transition-colors py-2"
+          >
+            Admin Dashboard
           </Link>
         </div>
       )}
