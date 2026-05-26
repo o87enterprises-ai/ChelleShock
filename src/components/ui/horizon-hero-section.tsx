@@ -10,21 +10,21 @@ const ZONES = [
   { label: "",         subtitle: "",                                          camera: { x: 0,   y: 25,  z: 300  }, lookAt: { x: 0, y: 0,   z: 0    } },
   // Bird’s‑eye view of the blast epicenter – same shot forward & backward
   { label: "DOOMSDAY", subtitle: "Bunkers, Shelters, and Hideouts",      camera: { x: 0,   y: 100, z: 0    }, lookAt: { x: 0, y: -50, z: 0    } },
-  // Closer, lower angle into the evergreen forest
-  { label: "POP-UP",   subtitle: "Off Grid, Bug Outs, Portables",   camera: { x: 0,   y: 15,  z: -240 }, lookAt: { x: 0, y: 5,   z: -340 } },
-  { label: "LUXURY",   subtitle: "Above the clouds, elevated living",         camera: { x: 0,   y: 120, z: -520 }, lookAt: { x: 0, y: 40,  z: -620 } },
+  // Ground-level clearing in a vast evergreen forest
+  { label: "POP-UP",   subtitle: "Off Grid, Bug Outs, Portables",   camera: { x: 0,   y: 12,  z: -320 }, lookAt: { x: 0, y: 3,   z: -420 } },
+  { label: "LUXURY",   subtitle: "Above the clouds, elevated living",         camera: { x: 0,   y: 120, z: -700 }, lookAt: { x: 0, y: 40,  z: -800 } },
 ];
 const TOTAL_SECTIONS = ZONES.length - 1; // 3
 
 // Scroll mapping with built‑in pauses.
 // rawProgress (0‑1) → virtualTotal (0‑3) with holds at each zone.
 const BREAKPOINTS = [
-  { rawEnd: 0.10, virtual: 0 }, // hold at Hero (zone 0)
-  { rawEnd: 0.16, virtual: 1 }, // transition 0→1 (quick rise of mushroom cloud)
-  { rawEnd: 0.28, virtual: 1 }, // hold DOOMSDAY (pause)
-  { rawEnd: 0.33, virtual: 2 }, // transition 1→2 (fast)
-  { rawEnd: 0.55, virtual: 2 }, // hold POP‑UP (long pause — pinned)
-  { rawEnd: 0.60, virtual: 3 }, // transition 2→3 (fast)
+  { rawEnd: 0.08, virtual: 0 }, // hold at Hero (zone 0)
+  { rawEnd: 0.14, virtual: 1 }, // transition 0→1 (quick rise of mushroom cloud)
+  { rawEnd: 0.24, virtual: 1 }, // hold DOOMSDAY (pause)
+  { rawEnd: 0.29, virtual: 2 }, // transition 1→2 (fast)
+  { rawEnd: 0.50, virtual: 2 }, // hold POP‑UP (long pause — pinned)
+  { rawEnd: 0.62, virtual: 3 }, // transition 2→3 (slow — fly over miles of forest)
   { rawEnd: 1.0,  virtual: 3 }, // hold LUXURY (very long pause — pinned)
 ];
 
@@ -219,22 +219,33 @@ export function HeroSection() {
     doomGroup.position.set(0, -130, 0);
     scene.add(doomGroup);
 
-    // ── ZONE 2: Pop-Up — evergreen forest (z: -280 → -450) ───────────────
+    // ── ZONE 2: Pop-Up — vast sunlit evergreen forest (z: -250 → -650) ──
     const popGroup = new THREE.Group();
 
-    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x2b1200, roughness: 0.95 });
+    // Sunlit foliage materials — bright greens catching daylight
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x3d1f0a, roughness: 0.9 });
     const foliageMat = new THREE.MeshStandardMaterial({
-      color: 0x0c3d12, emissive: 0x041a06, emissiveIntensity: 0.35, roughness: 0.85,
+      color: 0x1a6b2a, emissive: 0x0a3d12, emissiveIntensity: 0.4, roughness: 0.7,
     });
     const foliageDarkMat = new THREE.MeshStandardMaterial({
-      color: 0x072b0a, emissive: 0x021005, emissiveIntensity: 0.2, roughness: 0.9,
+      color: 0x0f5218, emissive: 0x062a0c, emissiveIntensity: 0.25, roughness: 0.8,
+    });
+    const foliageLitMat = new THREE.MeshStandardMaterial({
+      color: 0x2d8a3e, emissive: 0x145520, emissiveIntensity: 0.5, roughness: 0.65,
     });
 
-    for (let i = 0; i < 90; i++) {
-      const treeX = (Math.random() - 0.5) * 400;
-      const treeZ = -288 - Math.random() * 155;
-      const treeH = 10 + Math.random() * 22;
-      const treeR = 1.8 + Math.random() * 2.8;
+    // Plant trees across a massive span — forest stretches for miles
+    const forestZStart = -260;
+    const forestZSpan  = 400;
+    for (let i = 0; i < 280; i++) {
+      const treeX = (Math.random() - 0.5) * 600;
+      const treeZ = forestZStart - Math.random() * forestZSpan;
+      // Leave a clearing around center for the campsite
+      const distFromCenter = Math.sqrt(treeX * treeX + (treeZ - -380) * (treeZ - -380));
+      if (distFromCenter < 25) continue;
+
+      const treeH = 10 + Math.random() * 26;
+      const treeR = 2.0 + Math.random() * 3.2;
 
       const treeGroup = new THREE.Group();
 
@@ -246,7 +257,7 @@ export function HeroSection() {
       treeGroup.add(trunk);
 
       const tierData = [
-        { yOff: 0.30, rMul: 1.15, hMul: 0.48, mat: foliageMat      },
+        { yOff: 0.30, rMul: 1.15, hMul: 0.48, mat: foliageLitMat   },
         { yOff: 0.52, rMul: 0.82, hMul: 0.42, mat: foliageMat      },
         { yOff: 0.72, rMul: 0.50, hMul: 0.36, mat: foliageDarkMat  },
       ];
@@ -262,25 +273,109 @@ export function HeroSection() {
       popGroup.add(treeGroup);
     }
 
-    // Forest floor patches
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x1a0d05, roughness: 1.0 });
-    for (let i = 0; i < 20; i++) {
+    // Forest floor — warm brown earth with more patches
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x3d2210, roughness: 1.0 });
+    for (let i = 0; i < 50; i++) {
       const patch = new THREE.Mesh(
-        new THREE.CircleGeometry(8 + Math.random() * 18, 8),
+        new THREE.CircleGeometry(10 + Math.random() * 22, 8),
         groundMat
       );
       patch.rotation.x = -Math.PI / 2;
       patch.position.set(
-        (Math.random() - 0.5) * 380,
+        (Math.random() - 0.5) * 580,
         -25.1,
-        -290 - Math.random() * 150
+        forestZStart - Math.random() * forestZSpan
       );
       popGroup.add(patch);
     }
 
+    // Clearing ground (campsite area)
+    const clearingMat = new THREE.MeshStandardMaterial({ color: 0x4a3320, roughness: 0.95 });
+    const clearing = new THREE.Mesh(new THREE.CircleGeometry(22, 16), clearingMat);
+    clearing.rotation.x = -Math.PI / 2;
+    clearing.position.set(0, -24.9, -380);
+    popGroup.add(clearing);
+
+    // ── Tent — a simple A-frame using a cone ──
+    const tentMat = new THREE.MeshStandardMaterial({ color: 0x8b6914, emissive: 0x3d2f0a, emissiveIntensity: 0.3, roughness: 0.8 });
+    const tent = new THREE.Mesh(new THREE.ConeGeometry(5, 6, 4), tentMat);
+    tent.position.set(8, -22, -378);
+    tent.rotation.y = Math.PI / 4;
+    popGroup.add(tent);
+
+    // Tent door flap (dark opening)
+    const doorMat = new THREE.MeshBasicMaterial({ color: 0x1a0e04 });
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.5), doorMat);
+    door.position.set(8, -23.5, -374.4);
+    popGroup.add(door);
+
+    // ── Campfire — ring of stones + animated flame particles ──
+    // Stone ring
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 1.0 });
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2;
+      const stone = new THREE.Mesh(new THREE.SphereGeometry(0.6, 5, 4), stoneMat);
+      stone.position.set(
+        Math.cos(angle) * 2.2,
+        -24.8,
+        -382 + Math.sin(angle) * 2.2
+      );
+      stone.scale.y = 0.5;
+      popGroup.add(stone);
+    }
+
+    // Fire glow (emissive sphere at center)
+    const fireMat = new THREE.MeshBasicMaterial({
+      color: 0xff6600, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+    });
+    const fireCore = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), fireMat);
+    fireCore.position.set(0, -24, -382);
+    popGroup.add(fireCore);
+
+    // Fire particles (rising sparks)
+    const fireGeo = new THREE.BufferGeometry();
+    const fireCount = 120;
+    const firePos = new Float32Array(fireCount * 3);
+    const fireCol = new Float32Array(fireCount * 3);
+    for (let i = 0; i < fireCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * 1.5;
+      firePos[i * 3]     = Math.cos(a) * r;
+      firePos[i * 3 + 1] = -24 + Math.random() * 6;
+      firePos[i * 3 + 2] = -382 + Math.sin(a) * r;
+      fireCol[i * 3]     = 1.0;
+      fireCol[i * 3 + 1] = 0.3 + Math.random() * 0.5;
+      fireCol[i * 3 + 2] = 0.0;
+    }
+    fireGeo.setAttribute("position", new THREE.BufferAttribute(firePos, 3));
+    fireGeo.setAttribute("color",    new THREE.BufferAttribute(fireCol, 3));
+    const firePts = new THREE.Points(fireGeo, new THREE.PointsMaterial({
+      size: 1.2, vertexColors: true,
+      blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9,
+    }));
+    popGroup.add(firePts);
+
+    // Campfire point light — warm glow that flickers
+    const campLight = new THREE.PointLight(0xff8833, 15, 40);
+    campLight.position.set(0, -22, -382);
+    popGroup.add(campLight);
+
+    // ── Sunlight for the forest zone ──
+    const sunLight = new THREE.DirectionalLight(0xfff5d6, 4);
+    sunLight.position.set(50, 120, -350);
+    sunLight.target.position.set(0, 0, -380);
+    popGroup.add(sunLight);
+    popGroup.add(sunLight.target);
+
+    // Hemisphere light — blue sky above, warm earth below
+    const hemiLight = new THREE.HemisphereLight(0x87ceeb, 0x4a3320, 2.5);
+    hemiLight.position.set(0, 50, -380);
+    popGroup.add(hemiLight);
+
     scene.add(popGroup);
 
-    // ── ZONE 3: Luxury — city above clouds (z: -500 → -900) ──────────────
+    // ── ZONE 3: Luxury — city above clouds (z: -700 → -1100) ─────────────
     const luxGroup = new THREE.Group();
 
     for (let i = 0; i < 55; i++) {
@@ -296,7 +391,7 @@ export function HeroSection() {
       building.position.set(
         (Math.random() - 0.5) * 380,
         -40 + h / 2,
-        -500 - Math.random() * 380
+        -700 - Math.random() * 380
       );
       luxGroup.add(building);
 
@@ -349,9 +444,9 @@ export function HeroSection() {
     });
 
     const cloudDeckDefs = [
-      { y: 25,  z: -520, w: 900, d: 600 },
-      { y: 80,  z: -650, w: 700, d: 500 },
-      { y: 140, z: -800, w: 600, d: 450 },
+      { y: 25,  z: -720, w: 900, d: 600 },
+      { y: 80,  z: -850, w: 700, d: 500 },
+      { y: 140, z: -1000, w: 600, d: 450 },
     ];
     cloudDeckDefs.forEach(({ y, z, w, d }) => {
       const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, d, 80, 80), cloudMat);
@@ -433,13 +528,26 @@ export function HeroSection() {
 
       // ── Scene atmosphere per zone ─────────────────────────────────────
       if (idx >= 2) {
-        (scene.fog as THREE.FogExp2).density = 0.0008;
+        // Luxury — dark night city
+        (scene.fog as THREE.FogExp2).density = 0.0006;
+        (scene.fog as THREE.FogExp2).color.set(0x000820);
         scene.background = new THREE.Color(0x000820);
+      } else if (idx === 1 && ep > 0.5) {
+        // Transitioning into Pop-Up — bright sunny forest
+        const sunBlend = (ep - 0.5) * 2; // 0→1 over second half of transition
+        const fogD = 0.002 - sunBlend * 0.0012;
+        (scene.fog as THREE.FogExp2).density = fogD;
+        const bg = new THREE.Color(0x110300).lerp(new THREE.Color(0x1a3a1a), sunBlend);
+        (scene.fog as THREE.FogExp2).color.copy(bg);
+        scene.background = bg;
       } else if (idx >= 1) {
+        // Doomsday — fiery atmosphere
         (scene.fog as THREE.FogExp2).density = 0.002 + ep * 0.001;
+        (scene.fog as THREE.FogExp2).color.set(0x110300);
         scene.background = new THREE.Color(0x110300);
       } else {
         (scene.fog as THREE.FogExp2).density = 0.003;
+        (scene.fog as THREE.FogExp2).color.set(0x080005);
         scene.background = new THREE.Color(0x080005);
       }
 
@@ -465,6 +573,17 @@ export function HeroSection() {
 
       // ── Canopy drift ──────────────────────────────────────────────────
       popGroup.rotation.y = t * 0.002;
+
+      // ── Campfire flicker ────────────────────────────────────────────
+      campLight.intensity = 12 + Math.sin(t * 8) * 4 + Math.sin(t * 13) * 2;
+      fireCore.scale.setScalar(0.8 + Math.sin(t * 6) * 0.2);
+      // Animate fire sparks rising
+      const fp = fireGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < fireCount; i++) {
+        fp.array[i * 3 + 1] += dt * (1.5 + Math.random() * 2);
+        if (fp.array[i * 3 + 1] > -18) fp.array[i * 3 + 1] = -24;
+      }
+      fp.needsUpdate = true;
 
       // ── Doomsday: rise from underground, fully up before the pause ────
       // Rise from virtualTotal 0.7 → 1.0, then hold at 1.
@@ -512,7 +631,7 @@ export function HeroSection() {
   const zone = ZONES[currentZone];
 
   return (
-    <div ref={containerRef} style={{ height: `${(TOTAL_SECTIONS + 1) * 100}vh`, position: "relative" }}>
+    <div ref={containerRef} style={{ height: `${(TOTAL_SECTIONS + 2) * 100}vh`, position: "relative" }}>
       <div
         className="fixed top-0 left-0 w-full h-screen overflow-hidden"
         style={{
