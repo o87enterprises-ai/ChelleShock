@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ImageGallery } from "@/components/ui/image-gallery";
 import Link from "next/link";
 import { CheckCircle, ArrowLeft } from "lucide-react";
-import { DoomsdayBgWrapper } from "@/components/ui/doomsday-bg-wrapper";
+import { CategoryBackgroundWrapper } from "@/components/ui/category-background-wrapper";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -31,8 +31,8 @@ export default async function ProductDetail({
 
   return (
     <>
-    <DoomsdayBgWrapper category={product.category} />
-    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={product.category === "doomsday" ? { background: "transparent" } : undefined}>
+    <CategoryBackgroundWrapper category={product.category} />
+    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={(product.category === "doomsday" || product.category === "popup" || product.category === "luxury") ? { background: "transparent" } : undefined}>
       <div className="max-w-5xl mx-auto">
         <Link
           href={`/categories/${product.category}`}

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { DoomsdayBgWrapper } from "@/components/ui/doomsday-bg-wrapper";
+import { CategoryBackgroundWrapper } from "@/components/ui/category-background-wrapper";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
@@ -47,8 +47,8 @@ export default async function CategoryPage({
 
   return (
     <>
-    <DoomsdayBgWrapper category={category.slug} />
-    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={category.slug === "doomsday" ? { background: "transparent" } : undefined}>
+    <CategoryBackgroundWrapper category={category.slug} />
+    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={(category.slug === "doomsday" || category.slug === "popup" || category.slug === "luxury") ? { background: "transparent" } : undefined}>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-14">
