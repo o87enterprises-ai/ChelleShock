@@ -21,17 +21,11 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md border-b border-white/10">
       <div className="flex items-center justify-between px-4 py-3 md:px-6 md:py-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <span
-            className="font-black text-lg md:text-xl uppercase tracking-tight"
-            style={{
-              background: "linear-gradient(135deg, #00ffcc, #ff006e)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            Chelle Shock
-          </span>
+          <img
+            src="/images/chelleshock-landing-logo.png"
+            alt="Chelle Shock"
+            className="h-8 md:h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop nav */}

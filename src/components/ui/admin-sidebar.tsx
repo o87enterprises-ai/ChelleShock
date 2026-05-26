@@ -30,9 +30,13 @@ export function AdminSidebar() {
   const sidebarContent = (
     <>
       <div className="p-6 border-b border-white/10">
-        <h1 className="text-2xl font-black uppercase bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">
-          Chelle Shock
-        </h1>
+        <Link href="/">
+          <img
+            src="/images/chelleshock-landing-logo.png"
+            alt="Chelle Shock"
+            className="h-10 w-auto object-contain mb-1"
+          />
+        </Link>
         <p className="text-xs text-gray-400 mt-1">Admin Panel</p>
       </div>
       <nav className="flex-1 p-4 space-y-2">
