@@ -272,7 +272,7 @@ export default function PopUpBackground() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 -z-10"
+      className="fixed inset-0 z-0"
       style={{ pointerEvents: "none" }}
     />
   );

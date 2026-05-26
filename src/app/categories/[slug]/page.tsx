@@ -48,7 +48,11 @@ export default async function CategoryPage({
   return (
     <>
     <CategoryBackgroundWrapper category={category.slug} />
-    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={(category.slug === "doomsday" || category.slug === "popup" || category.slug === "luxury") ? { background: "transparent" } : undefined}>
+    <div className={`relative z-10 min-h-screen text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16 ${
+      (category.slug === "doomsday" || category.slug === "popup" || category.slug === "luxury") 
+      ? "bg-transparent" 
+      : "bg-gray-950"
+    }`}>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-14">

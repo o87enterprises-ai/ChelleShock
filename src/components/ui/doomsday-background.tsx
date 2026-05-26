@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const CYCLE_DURATION = 14; // seconds
+const CYCLE_DURATION = 16; // Increased duration for a longer pause
 
 export default function DoomsdayBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -13,117 +13,160 @@ export default function DoomsdayBackground() {
 
     // ----- Scene, Camera, Renderer -----
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0a0a1a);
-    scene.fog = new THREE.Fog(0x0a0a1a, 1, 400);
+    scene.background = new THREE.Color(0x080005);
+    scene.fog = new THREE.FogExp2(0x080005, 0.003);
 
     const camera = new THREE.PerspectiveCamera(
       60,
       window.innerWidth / window.innerHeight,
       0.1,
-      1000
+      2000
     );
-    camera.position.set(0, 25, 300);
-    camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.4;
     containerRef.current.appendChild(renderer.domElement);
 
-    // ----- Lights -----
-    scene.add(new THREE.AmbientLight(0x404066, 0.6));
-    const dirLight = new THREE.DirectionalLight(0xffeedd, 1.5);
-    dirLight.position.set(1, 1, 1);
-    scene.add(dirLight);
+    // ----- Shared: Nebula sky backdrop (restored from landing page) -----
+    const nebulaMat = new THREE.ShaderMaterial({
+      uniforms: {
+        time:   { value: 0 },
+        color1: { value: new THREE.Color(0xff7700) },
+        color2: { value: new THREE.Color(0xcc2233) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform float time;
+        uniform vec3 color1, color2;
+        void main() {
+          float n = sin(vUv.x * 3.0 + time * 0.2) * cos(vUv.y * 2.0 + time * 0.15) * 0.5 + 0.5;
+          vec3 col = mix(color1, color2, n) * 0.15;
+          gl_FragColor = vec4(col, n * 0.4);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const nebula = new THREE.Mesh(new THREE.PlaneGeometry(2000, 1000), nebulaMat);
+    nebula.position.set(0, 120, -900);
+    scene.add(nebula);
 
-    // ===== MOUNTAINS (copied from hero section) =====
-    const mountainsGroup = new THREE.Group();
-    scene.add(mountainsGroup);
-
-    const mountainMat = new THREE.MeshStandardMaterial({
-      color: 0x223344,
-      roughness: 0.8,
+    // ----- Mountains (restored from landing page) -----
+    const mountainColors = [{ z: -140, h: 90, color: 0x1a1a2e, op: 0.85 }];
+    mountainColors.forEach(({ z, h, color, op }) => {
+      const shape = new THREE.Shape();
+      const w = 700;
+      shape.moveTo(-w / 2, -80);
+      let x = -w / 2;
+      while (x < w / 2) {
+        shape.lineTo(
+          x + Math.random() * 20,
+          Math.sin(x * 0.015) * h * 0.5 + Math.sin(x * 0.04 + 1) * h * 0.3 + Math.random() * h * 0.2
+        );
+        x += 8 + Math.random() * 12;
+      }
+      shape.lineTo(w / 2, -80);
+      shape.lineTo(-w / 2, -80);
+      const mesh = new THREE.Mesh(
+        new THREE.ShapeGeometry(shape),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, side: THREE.DoubleSide })
+      );
+      mesh.position.set(0, -20, z);
+      scene.add(mesh);
     });
 
-    for (let i = 0; i < 40; i++) {
-      const mountain = new THREE.Mesh(
-        new THREE.ConeGeometry(8 + Math.random() * 20, 15 + Math.random() * 50, 8),
-        mountainMat
-      );
-      const angle = (i / 40) * Math.PI * 2;
-      const radius = 120 + Math.random() * 60;
-      mountain.position.x = Math.cos(angle) * radius;
-      mountain.position.z = Math.sin(angle) * radius;
-      mountain.position.y = -10 - Math.random() * 10;
-      mountainsGroup.add(mountain);
-    }
-
-    // ===== DOOMSDAY MUSHROOM CLOUD (copied & adapted) =====
+    // ----- Doomsday Mushroom Cloud (restored from landing page) -----
     const doomGroup = new THREE.Group();
-    scene.add(doomGroup);
 
     // Stem particles
     const stemGeo = new THREE.BufferGeometry();
-    const stemCount = 300;
-    const stemPositions = new Float32Array(stemCount * 3);
+    const stemCount = 2500;
+    const stemPos = new Float32Array(stemCount * 3);
+    const stemCol = new Float32Array(stemCount * 3);
     for (let i = 0; i < stemCount; i++) {
-      const i3 = i * 3;
-      const y = -25 + Math.random() * 65;
-      const radius = 2 + Math.random() * 6;
-      const angle = Math.random() * Math.PI * 2;
-      stemPositions[i3] = Math.cos(angle) * radius;
-      stemPositions[i3 + 1] = y;
-      stemPositions[i3 + 2] = Math.sin(angle) * radius;
+      const angle  = Math.random() * Math.PI * 2;
+      const radius = 3 + Math.random() * 12;
+      stemPos[i * 3]     = Math.cos(angle) * radius;
+      stemPos[i * 3 + 1] = -50 + Math.random() * 90;
+      stemPos[i * 3 + 2] = Math.sin(angle) * radius;
+      stemCol[i * 3]     = 1.0;
+      stemCol[i * 3 + 1] = 0.1 + Math.random() * 0.3;
+      stemCol[i * 3 + 2] = 0.0;
     }
-    stemGeo.setAttribute("position", new THREE.BufferAttribute(stemPositions, 3));
-    const stemMat = new THREE.PointsMaterial({
-      color: 0xcc8844,
-      size: 0.8,
-      blending: THREE.AdditiveBlending,
-    });
-    const stemPoints = new THREE.Points(stemGeo, stemMat);
-    doomGroup.add(stemPoints);
+    stemGeo.setAttribute("position", new THREE.BufferAttribute(stemPos, 3));
+    stemGeo.setAttribute("color",    new THREE.BufferAttribute(stemCol, 3));
+    const stemPts = new THREE.Points(stemGeo, new THREE.PointsMaterial({
+      size: 2.2, vertexColors: true,
+      blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9,
+    }));
+    doomGroup.add(stemPts);
 
     // Cap
-    const capGeo = new THREE.SphereGeometry(22, 32, 32);
-    const capMat = new THREE.MeshStandardMaterial({
-      color: 0x332211,
-      emissive: 0x110000,
-      roughness: 1,
-      transparent: true,
-      opacity: 0.85,
+    const capMat = new THREE.ShaderMaterial({
+      uniforms: { time: { value: 0 }, color: { value: new THREE.Color(0xff4400) } },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        uniform float time;
+        void main() {
+          vec3 pos = position;
+          pos *= 1.0 + sin(time * 1.6 + pos.y * 0.08) * 0.04;
+          vNormal = normalize(normalMatrix * normal);
+          vPos    = pos;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vNormal;
+        varying vec3 vPos;
+        uniform vec3  color;
+        uniform float time;
+        void main() {
+          float fresnel = pow(1.0 - abs(dot(vNormal, vec3(0.0, 0.0, 1.0))), 2.2);
+          float ht  = clamp((vPos.y + 20.0) / 55.0, 0.0, 1.0);
+          vec3  col = mix(color, vec3(1.0, 0.85, 0.5), ht);
+          float pulse = 0.75 + sin(time * 2.2) * 0.25;
+          gl_FragColor = vec4(col * pulse, (fresnel * 0.65 + 0.15) * 0.9);
+        }
+      `,
+      transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
     });
-    const capMesh = new THREE.Mesh(capGeo, capMat);
-    capMesh.position.y = 50;
-    doomGroup.add(capMesh);
-
-    // Flash (point light)
-    const flashLight = new THREE.PointLight(0xff8800, 2, 80);
-    doomGroup.add(flashLight);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(34, 28, 18), capMat);
+    cap.scale.set(1.5, 0.65, 1.5);
+    cap.position.y = 50;
+    doomGroup.add(cap);
 
     // Shockwave ring
-    const ringGeo = new THREE.TorusGeometry(15, 0.8, 16, 100);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xff6600,
-      transparent: true,
-      opacity: 0.6,
+    const shockMat = new THREE.MeshBasicMaterial({
+      color: 0xff6600, transparent: true, opacity: 0.4,
+      blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = -25;
-    doomGroup.add(ring);
+    const shockwave = new THREE.Mesh(new THREE.RingGeometry(5, 30, 48), shockMat);
+    shockwave.rotation.x = -Math.PI / 2;
+    shockwave.position.y = -50;
+    doomGroup.add(shockwave);
 
-    // ===== BUNKER FLOOR PLAN =====
+    doomGroup.position.set(0, 0, 0); // Already risen
+    scene.add(doomGroup);
+
+    // ----- Bunker Floor Plan (from previous implementation) -----
     const bunkerGroup = new THREE.Group();
-    bunkerGroup.visible = false; // hidden until underground
+    bunkerGroup.visible = false;
     scene.add(bunkerGroup);
 
-    // Grid floor
     const gridHelper = new THREE.GridHelper(20, 20, 0x00ffff, 0x003344);
     gridHelper.position.y = -80;
     bunkerGroup.add(gridHelper);
 
-    // Room outlines (thin boxes as walls)
     const wallMat = new THREE.MeshBasicMaterial({
       color: 0x00ccff,
       transparent: true,
@@ -134,34 +177,35 @@ export default function DoomsdayBackground() {
     function addWall(x: number, z: number, w: number, d: number) {
       const wallGeo = new THREE.BoxGeometry(w, 2, d);
       const wall = new THREE.Mesh(wallGeo, wallMat);
-      wall.position.set(x, -79, z); // slightly above grid
+      wall.position.set(x, -79, z);
       bunkerGroup.add(wall);
     }
 
-    // Simple L-shaped bunker rooms
     addWall(0, -3, 6, 0.2);
     addWall(-3, 0, 0.2, 6);
     addWall(2, -1, 4, 0.2);
     addWall(0, 1, 6, 0.2);
 
-    // ===== CAMERA PATH KEY POINTS =====
+    // ----- Camera Path Waypoints -----
     const keyPositions = [
       new THREE.Vector3(0, 25, 300),   // Hero start
-      new THREE.Vector3(0, 100, 0),    // Overhead bomb
+      new THREE.Vector3(0, 150, 0),    // Overhead bomb (restored y: 150)
       new THREE.Vector3(0, 40, 0),     // Entering cloud top
       new THREE.Vector3(0, -50, 0),    // Ground level
-      new THREE.Vector3(0, -80, 3),    // Bunker view
+      new THREE.Vector3(0, -80, 3),    // Bunker view (Target for pause)
+      new THREE.Vector3(0, -80, 3),    // Hold bunker view
     ];
 
     const keyLookAts = [
       new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(0, 50, 0),
+      new THREE.Vector3(0, 50, 0),     // Aim at cloud cap
       new THREE.Vector3(0, 50, 0),
       new THREE.Vector3(0, -50, -5),
       new THREE.Vector3(0, -80, 0),
+      new THREE.Vector3(0, -80, 0),
     ];
 
-    // ===== ANIMATION LOOP =====
+    // ----- Animation Loop -----
     const clock = new THREE.Clock();
     let animationId: number;
 
@@ -169,19 +213,24 @@ export default function DoomsdayBackground() {
       animationId = requestAnimationFrame(animate);
 
       const elapsed = clock.getElapsedTime();
-      // Triangle wave: 0 → 1 → 0
       const raw = (elapsed % CYCLE_DURATION) / CYCLE_DURATION;
-      const progress = raw < 0.5 ? raw * 2 : 2 - raw * 2;
+      
+      // Triangle wave with extra time at the bottom (0 -> 1 -> 0)
+      // To create a significant pause, we'll spend 40% of the time at the "1" state
+      let progress;
+      if (raw < 0.3) {
+        progress = raw / 0.3; // 0 to 1 over first 30%
+      } else if (raw < 0.7) {
+        progress = 1;         // Hold at 1 for next 40% (pause)
+      } else {
+        progress = (1 - raw) / 0.3; // 1 to 0 over last 30%
+      }
 
-      // Mushroom cloud rise (0 to 1 over progress=0..0.25, then stay at 1)
-      const cloudRise = Math.min(1, progress / 0.25);
-      doomGroup.position.y = -25 + cloudRise * 25; // starts at -25, ends at 0
-      flashLight.intensity = 2 * cloudRise;
-      ring.scale.setScalar(0.5 + cloudRise * 1.5);
+      // Smooth the progress for camera transition
+      const eased = progress * progress * (3 - 2 * progress);
 
-      // Camera interpolation using progress
       const segCount = keyPositions.length - 1;
-      const segFloat = progress * segCount;
+      const segFloat = eased * segCount;
       const segIndex = Math.min(Math.floor(segFloat), segCount - 1);
       const t = segFloat - segIndex;
 
@@ -189,22 +238,22 @@ export default function DoomsdayBackground() {
       const lookTarget = keyLookAts[segIndex].clone().lerp(keyLookAts[segIndex + 1], t);
       camera.lookAt(lookTarget);
 
-      // Show bunker when camera y < -25
+      // Visibility & Fog
       bunkerGroup.visible = camera.position.y < -25;
-
-      // Optionally fade fog for underground feel
       if (camera.position.y < 0) {
-        scene.fog = new THREE.Fog(0x000011, 0.5, 100);
+        scene.fog = new THREE.FogExp2(0x000011, 0.01); // Thicker fog underground
       } else {
-        scene.fog = new THREE.Fog(0x0a0a1a, 1, 400);
+        scene.fog = new THREE.FogExp2(0x080005, 0.003);
       }
+
+      nebulaMat.uniforms.time.value = elapsed;
+      capMat.uniforms.time.value    = elapsed;
 
       renderer.render(scene, camera);
     }
 
     animate();
 
-    // ----- Resize Handler -----
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -212,7 +261,6 @@ export default function DoomsdayBackground() {
     };
     window.addEventListener("resize", handleResize);
 
-    // ----- Cleanup -----
     return () => {
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationId);
@@ -224,7 +272,7 @@ export default function DoomsdayBackground() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 -z-10"
+      className="fixed inset-0 z-0"
       style={{ pointerEvents: "none" }}
     />
   );

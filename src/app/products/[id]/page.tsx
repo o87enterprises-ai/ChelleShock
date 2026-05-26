@@ -32,7 +32,11 @@ export default async function ProductDetail({
   return (
     <>
     <CategoryBackgroundWrapper category={product.category} />
-    <div className="relative z-10 min-h-screen bg-gray-950 text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16" style={(product.category === "doomsday" || product.category === "popup" || product.category === "luxury") ? { background: "transparent" } : undefined}>
+    <div className={`relative z-10 min-h-screen text-white pt-20 pb-12 px-4 md:pt-24 md:pb-16 ${
+      (product.category === "doomsday" || product.category === "popup" || product.category === "luxury") 
+      ? "bg-transparent" 
+      : "bg-gray-950"
+    }`}>
       <div className="max-w-5xl mx-auto">
         <Link
           href={`/categories/${product.category}`}
