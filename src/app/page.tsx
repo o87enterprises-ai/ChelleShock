@@ -50,10 +50,18 @@ export default function Home() {
       {/* CTA section */}
       <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-16 pb-14 px-4 md:pt-28 md:pb-24 md:px-6 text-center">
         <div className="max-w-2xl mx-auto">
-          <h2 className="heading-xl text-neon-yellow text-shadow-neon mb-8 uppercase">
+          <h2
+            className="font-light mb-8"
+            style={{
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
+              letterSpacing: "-0.03em",
+              lineHeight: "1.1",
+              color: "#F0E6D6",
+            }}
+          >
             Peace of Mind in Uncertain Times
           </h2>
-          <p className="body-lg text-neon-yellow max-w-2xl mx-auto">
+          <p className="text-base" style={{ color: "#708090", lineHeight: "1.7", maxWidth: "50ch", margin: "0 auto" }}>
             Prefabricated pop-up houses that unfold in minutes. Browse our
             curated collection and start your next adventure today.
           </p>
@@ -63,8 +71,11 @@ export default function Home() {
       {/* Shop — category cards */}
       <section className="relative z-20 bg-gray-950/85 backdrop-blur-sm pt-12 pb-14 px-4 md:pt-16 md:pb-20 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <p className="text-center mb-14 text-sm tracking-[0.2em] uppercase font-heading text-neon-yellow/80">
-            Explore Collections
+          <p
+            className="text-center mb-14 text-xs tracking-[0.08em] uppercase font-mono"
+            style={{ color: "#708090" }}
+          >
+            Shop
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {categoryCards.map((c) => (
@@ -80,11 +91,11 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   </div>
                   <div className="p-6">
-                    <h3 className="heading-sm mb-2 text-neon-yellow uppercase">
+                    <h3 className="text-lg font-medium mb-2" style={{ color: "#F0E6D6", letterSpacing: "-0.01em" }}>
                       {c.title}
                     </h3>
-                    <p className="body-sm mb-4 text-neon-yellow/90">{c.desc}</p>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6633] group-hover:text-[#FF6633]/80 transition-colors">
+                    <p className="text-sm mb-4" style={{ color: "#708090", lineHeight: "1.6" }}>{c.desc}</p>
+                    <span className="text-sm font-medium uppercase tracking-wide" style={{ color: "#FF6633" }}>
                       Browse Collection
                     </span>
                   </div>
@@ -98,20 +109,21 @@ export default function Home() {
       {/* Testimonials */}
       <section className="relative z-20 bg-black/80 backdrop-blur-sm pt-16 pb-14 px-4 md:pt-28 md:pb-24 md:px-6">
         <div className="max-w-5xl mx-auto text-center">
-          <p className="text-center mb-16 text-sm tracking-[0.2em] uppercase font-heading text-neon-yellow/80">
+          <p
+            className="text-xs tracking-[0.08em] uppercase font-mono mb-16"
+            style={{ color: "#708090" }}
+          >
             What Adventurers Say
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t) => (
               <div
                 key={t.name}
-                className="bg-white/[0.03] border border-white/[0.08] p-8 text-left hover:bg-white/[0.05] transition-colors"
+                className="bg-white/[0.03] border border-white/[0.08] p-6 text-left"
               >
-                <p className="body-md text-accent mb-6 text-neon-yellow/90">&ldquo;{t.quote}&rdquo;</p>
-                <div>
-                  <p className="font-bold body-sm text-neon-yellow uppercase tracking-wider">{t.name}</p>
-                  <p className="body-sm mt-1 text-neon-yellow/60 text-xs italic">{t.title}</p>
-                </div>
+                <p className="text-base italic mb-5" style={{ color: "#F0E6D6", lineHeight: "1.6" }}>&ldquo;{t.quote}&rdquo;</p>
+                <p className="font-medium text-sm" style={{ color: "#F0E6D6" }}>{t.name}</p>
+                <p className="text-xs mt-1" style={{ color: "#708090" }}>{t.title}</p>
               </div>
             ))}
           </div>
@@ -121,24 +133,31 @@ export default function Home() {
       {/* Final CTA */}
       <section className="relative z-20 bg-black/75 backdrop-blur-sm pt-14 pb-14 px-4 md:pt-20 md:pb-20 md:px-6 text-center border-t border-white/[0.08]">
         <div className="max-w-2xl mx-auto">
-          <h2 className="heading-lg mb-6 text-white uppercase tracking-tight">
+          <h2
+            className="font-light mb-5"
+            style={{
+              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+              letterSpacing: "-0.02em",
+              lineHeight: "1.15",
+              color: "#F0E6D6",
+            }}
+          >
             Ready to be shocked?
           </h2>
-          <p className="body-md mb-10 text-white/60 max-w-lg mx-auto">
-            Free shipping on orders over $500. 30-day hassle-free returns. Join the revolution in alternative housing.
+          <p className="text-sm mb-10" style={{ color: "#708090", lineHeight: "1.6" }}>
+            Free shipping on orders over $500. 30-day hassle-free returns.
           </p>
           <Link href="/categories/doomsday">
             <Button
               size="lg"
               variant="outline"
-              className="border-[#FF6633] text-[#FF6633] hover:bg-[#FF6633] hover:text-black font-bold text-sm px-12 py-6 rounded-none tracking-[0.2em] uppercase transition-all duration-300"
+              className="border-[#FF6633] text-[#FF6633] hover:bg-[#FF6633] hover:text-black font-medium text-base px-10 rounded-none tracking-wide uppercase"
             >
               Shop the Collection
             </Button>
           </Link>
         </div>
       </section>
-
     </main>
   );
 }
