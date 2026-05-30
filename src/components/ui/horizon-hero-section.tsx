@@ -664,17 +664,18 @@ export function HeroSection() {
                 <p className="text-base md:text-lg tracking-[0.4em] uppercase mb-12 font-avenir-bold text-neon-yellow/90">
                   prefab homes shipped quick
                 </p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/chelleshock-landing-logo.png"
-                  alt="Chelle Shock"
-                  className="mx-auto w-[clamp(280px,60vw,800px)] h-auto drop-shadow-[0_0_40px_rgba(255,102,51,0.3)]"
-                />
+                <h1 
+                  className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" 
+                  style={{ fontSize: "clamp(3rem, 15vw, 12rem)" }}
+                >
+                  Chelle Shock
+                </h1>
                 <p className="mt-14 font-avenir-bold tracking-[0.2em] text-neon-yellow text-lg md:text-2xl uppercase">
                   Alternative housing for an uncertain future.
                 </p>
               </div>
             </div>
+
 
             {/* Category label — zones 1–3 */}
             <div
