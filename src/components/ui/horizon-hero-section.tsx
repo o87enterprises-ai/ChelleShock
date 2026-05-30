@@ -12,7 +12,7 @@ const ZONES = [
   { label: "DOOMSDAY", subtitle: "Bunkers, Shelters, and Hideouts",      camera: { x: 0,   y: 150, z: 0    }, lookAt: { x: 0, y: 50,  z: 0    } },
   // Ground-level clearing in a vast evergreen forest
   { label: "POP-UP",   subtitle: "Off Grid, Bug Outs, Portables",   camera: { x: 0,   y: 12,  z: -320 }, lookAt: { x: 0, y: 3,   z: -420 } },
-  { label: "LUXURY",   subtitle: "Above the clouds, elevated living",         camera: { x: 0,   y: 120, z: -700 }, lookAt: { x: 0, y: 40,  z: -800 } },
+  { label: "LUXURY",   subtitle: "Luxurious Accommodations in Remote Situations",         camera: { x: 0,   y: 120, z: -700 }, lookAt: { x: 0, y: 40,  z: -800 } },
 ];
 const TOTAL_SECTIONS = ZONES.length - 1; // 3
 

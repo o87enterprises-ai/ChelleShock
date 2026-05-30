@@ -36,7 +36,7 @@ function createCabin(color: number): THREE.Group {
   const roofGeo = new THREE.ExtrudeGeometry(roofShape, extrudeSettings);
   const roofMat = new THREE.MeshStandardMaterial({ color: 0xccddff, roughness: 0.7 });
   const roof = new THREE.Mesh(roofGeo, roofMat);
-  roof.position.set(-2.5, 3, -2.75);
+  roof.position.set(0, 3, -2.75);
   roof.rotation.y = 0;
   roof.rotation.x = 0;
   group.add(roof);
