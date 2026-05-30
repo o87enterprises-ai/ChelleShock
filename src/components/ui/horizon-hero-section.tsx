@@ -664,10 +664,7 @@ export function HeroSection() {
                 <p className="text-base md:text-lg tracking-[0.4em] uppercase mb-12 font-avenir-bold text-neon-yellow/90">
                   prefab homes shipped quick
                 </p>
-                <h1 
-                  className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" 
-                  style={{ fontSize: "clamp(3rem, 15vw, 12rem)" }}
-                >
+                <h1 className="heading-lg text-white uppercase tracking-tight font-avenir-bold">
                   Chelle Shock
                 </h1>
                 <p className="mt-14 font-avenir-bold tracking-[0.2em] text-neon-yellow text-lg md:text-2xl uppercase">
@@ -686,7 +683,7 @@ export function HeroSection() {
                 <p className="text-base md:text-lg tracking-[0.4em] uppercase mb-8 font-avenir-bold text-neon-yellow/80">
                   chelle shock · collection
                 </p>
-                <h2 className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" style={{ fontSize: "clamp(3rem, 15vw, 12rem)" }}>
+                <h2 className="heading-lg text-white uppercase tracking-tight font-avenir-bold">
                   {zone.label}
                 </h2>
                 <p className="mt-10 font-avenir-bold tracking-[0.25em] text-neon-yellow text-lg md:text-2xl uppercase">
