@@ -56,24 +56,13 @@ export default async function CategoryPage({
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-14">
-          <p
-            className="text-xs tracking-[0.08em] uppercase font-mono mb-4"
-            style={{ color: "#708090" }}
-          >
+          <p className="text-xs tracking-[0.25em] uppercase font-heading mb-4 text-[#FF6633]">
             Collection
           </p>
-          <h1
-            className="font-light mb-4"
-            style={{
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              letterSpacing: "-0.03em",
-              lineHeight: "1.1",
-              color: "#F0E6D6",
-            }}
-          >
+          <h1 className="heading-lg mb-4 text-white uppercase tracking-tight">
             {category.label}
           </h1>
-          <p className="text-base max-w-xl mx-auto" style={{ color: "#708090", lineHeight: "1.7" }}>
+          <p className="body-md max-w-xl mx-auto text-gray-400">
             {categoryDescriptions[category.slug]}
           </p>
         </div>
@@ -86,8 +75,8 @@ export default async function CategoryPage({
                 variant={c.slug === category.slug ? "default" : "outline"}
                 className={
                   c.slug === category.slug
-                    ? "bg-[#FF6633] hover:bg-[#FF7744] text-black font-medium rounded-none tracking-wide uppercase text-sm"
-                    : "border-white/20 text-gray-300 hover:border-[#FF6633] hover:text-[#FF6633] rounded-none tracking-wide uppercase text-sm"
+                    ? "bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold rounded-none tracking-widest uppercase text-xs px-6 font-heading"
+                    : "border-white/20 text-gray-400 hover:border-[#FF6633] hover:text-[#FF6633] rounded-none tracking-widest uppercase text-xs px-6 font-heading"
                 }
               >
                 {c.label}
@@ -99,7 +88,7 @@ export default async function CategoryPage({
         {/* Product grid */}
         {categoryProducts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-lg" style={{ color: "#708090" }}>
+            <p className="body-lg text-gray-500 italic font-serif">
               Coming soon — new listings are added regularly.
             </p>
           </div>
@@ -108,7 +97,7 @@ export default async function CategoryPage({
             {categoryProducts.map((product) => (
               <Card
                 key={product.id}
-                className="bg-white/5 border border-white/[0.08] hover:border-[#FF6633]/30 transition-colors overflow-hidden group"
+                className="bg-white/5 border border-white/[0.08] hover:border-[#FF6633]/30 transition-colors overflow-hidden group rounded-none"
               >
                 <CardHeader className="p-0">
                   <div className="relative overflow-hidden h-56">
@@ -121,26 +110,20 @@ export default async function CategoryPage({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   </div>
                 </CardHeader>
-                <CardContent className="p-5">
-                  <h2
-                    className="text-lg font-medium mb-2"
-                    style={{ color: "#F0E6D6", letterSpacing: "-0.01em" }}
-                  >
+                <CardContent className="p-6">
+                  <h2 className="heading-sm mb-2 text-white uppercase tracking-wide">
                     {product.name}
                   </h2>
-                  <p
-                    className="text-sm line-clamp-2 mb-4"
-                    style={{ color: "#708090", lineHeight: "1.6" }}
-                  >
+                  <p className="body-sm line-clamp-2 mb-4 text-gray-400">
                     {product.description}
                   </p>
-                  <p className="text-2xl font-bold" style={{ color: "#FF6633" }}>
+                  <p className="text-2xl font-bold font-heading text-[#FF6633]">
                     ${product.price.toLocaleString()}
                   </p>
                 </CardContent>
-                <CardFooter className="p-5 pt-0">
+                <CardFooter className="p-6 pt-0">
                   <Link href={`/products/${product.id}`} className="w-full">
-                    <Button className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-medium rounded-none tracking-wide uppercase">
+                    <Button className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold rounded-none tracking-widest uppercase py-6 transition-all duration-300 font-heading">
                       View Details
                     </Button>
                   </Link>
@@ -150,6 +133,7 @@ export default async function CategoryPage({
           </div>
         )}
       </div>
+
     </div>
     </>
   );
