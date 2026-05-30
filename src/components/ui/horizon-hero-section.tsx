@@ -661,7 +661,7 @@ export function HeroSection() {
               style={{ opacity: currentZone === 0 ? 1 : 0, transition: "opacity 0.7s" }}
             >
               <div className="text-center px-4">
-                <p className="text-xs tracking-[0.08em] uppercase mb-6 font-mono" style={{ color: "#708090" }}>
+                <p className="text-sm tracking-[0.2em] uppercase mb-6 font-heading text-neon-yellow/80">
                   prefab homes shipped quick
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -670,7 +670,10 @@ export function HeroSection() {
                   alt="Chelle Shock"
                   className="mx-auto w-[clamp(280px,60vw,700px)] h-auto drop-shadow-[0_0_40px_rgba(255,102,51,0.3)]"
                 />
-                <p className="mt-8 font-light tracking-wide" style={{ fontSize: "clamp(1.25rem, 2.5vw, 1.75rem)", color: "#F0E6D6", lineHeight: "1.5", opacity: 0.7 }}>
+                <h1 className="heading-xl mt-4 text-center text-neon-yellow text-shadow-neon uppercase">
+                  Chelle Shock
+                </h1>
+                <p className="mt-8 font-heading tracking-widest text-neon-yellow/90 body-lg uppercase font-bold">
                   Alternative housing for an uncertain future.
                 </p>
               </div>
@@ -682,25 +685,18 @@ export function HeroSection() {
               style={{ opacity: currentZone > 0 ? 1 : 0, transition: "opacity 0.7s" }}
             >
               <div className="text-center px-4">
-                <p className="text-xs tracking-[0.08em] uppercase mb-4 font-mono" style={{ color: "#708090" }}>
+                <p className="text-sm tracking-[0.2em] uppercase mb-4 font-heading text-neon-yellow/80">
                   chelle shock · collection
                 </p>
-                <h2
-                  className="font-light uppercase"
-                  style={{
-                    fontSize: "clamp(2.5rem, 10vw, 7rem)",
-                    color: "#F0E6D6",
-                    letterSpacing: "-0.03em",
-                    lineHeight: "1.05",
-                  }}
-                >
+                <h2 className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" style={{ fontSize: "clamp(2.5rem, 12vw, 9rem)" }}>
                   {zone.label}
                 </h2>
-                <p className="mt-6 font-light tracking-wide font-mono" style={{ fontSize: "clamp(1rem, 2vw, 1.4rem)", color: "#F0E6D6", lineHeight: "1.5", opacity: 0.7 }}>
+                <p className="mt-6 font-heading tracking-widest text-neon-yellow/90 body-md uppercase font-semibold">
                   {zone.subtitle}
                 </p>
               </div>
             </div>
+
 
             {/* Zone progress dots */}
             <div className="absolute right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3">
