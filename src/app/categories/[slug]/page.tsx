@@ -56,10 +56,10 @@ export default async function CategoryPage({
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-14">
-          <p className="text-xs tracking-[0.25em] uppercase font-heading mb-4 text-[#FF6633]">
+          <p className="text-xs tracking-[0.4em] uppercase font-avenir-bold mb-6 text-[#FF6633]">
             Collection
           </p>
-          <h1 className="heading-lg mb-4 text-white uppercase tracking-tight">
+          <h1 className="heading-lg mb-4 text-white uppercase tracking-tight font-avenir-bold">
             {category.label}
           </h1>
           <p className="body-md max-w-xl mx-auto text-gray-400">
@@ -75,8 +75,8 @@ export default async function CategoryPage({
                 variant={c.slug === category.slug ? "default" : "outline"}
                 className={
                   c.slug === category.slug
-                    ? "bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold rounded-none tracking-widest uppercase text-xs px-6 font-heading"
-                    : "border-white/20 text-gray-400 hover:border-[#FF6633] hover:text-[#FF6633] rounded-none tracking-widest uppercase text-xs px-6 font-heading"
+                    ? "bg-[#FF6633] hover:bg-[#FF7744] text-black font-avenir-bold rounded-none tracking-[0.2em] uppercase text-[10px] px-6"
+                    : "border-white/20 text-gray-400 hover:border-[#FF6633] hover:text-[#FF6633] rounded-none tracking-[0.2em] uppercase text-[10px] px-6 font-avenir-bold"
                 }
               >
                 {c.label}
@@ -111,19 +111,19 @@ export default async function CategoryPage({
                   </div>
                 </CardHeader>
                 <CardContent className="p-6">
-                  <h2 className="heading-sm mb-2 text-white uppercase tracking-wide">
+                  <h2 className="heading-sm mb-2 text-white uppercase tracking-wider font-avenir-bold">
                     {product.name}
                   </h2>
                   <p className="body-sm line-clamp-2 mb-4 text-gray-400">
                     {product.description}
                   </p>
-                  <p className="text-2xl font-bold font-heading text-[#FF6633]">
+                  <p className="text-2xl font-avenir-bold text-[#FF6633]">
                     ${product.price.toLocaleString()}
                   </p>
                 </CardContent>
                 <CardFooter className="p-6 pt-0">
                   <Link href={`/products/${product.id}`} className="w-full">
-                    <Button className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold rounded-none tracking-widest uppercase py-6 transition-all duration-300 font-heading">
+                    <Button className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-avenir-bold rounded-none tracking-[0.2em] uppercase py-6 transition-all duration-300">
                       View Details
                     </Button>
                   </Link>
@@ -133,6 +133,7 @@ export default async function CategoryPage({
           </div>
         )}
       </div>
+
 
     </div>
     </>

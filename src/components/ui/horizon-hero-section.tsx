@@ -661,16 +661,16 @@ export function HeroSection() {
               style={{ opacity: currentZone === 0 ? 1 : 0, transition: "opacity 0.7s" }}
             >
               <div className="text-center px-4">
-                <p className="text-sm tracking-[0.25em] uppercase mb-10 font-heading text-neon-yellow/80">
+                <p className="text-base md:text-lg tracking-[0.4em] uppercase mb-12 font-avenir-bold text-neon-yellow/90">
                   prefab homes shipped quick
                 </p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/chelleshock-landing-logo.png"
                   alt="Chelle Shock"
-                  className="mx-auto w-[clamp(280px,60vw,700px)] h-auto drop-shadow-[0_0_40px_rgba(255,102,51,0.3)]"
+                  className="mx-auto w-[clamp(280px,60vw,800px)] h-auto drop-shadow-[0_0_40px_rgba(255,102,51,0.3)]"
                 />
-                <p className="mt-12 font-heading tracking-[0.1em] text-neon-yellow body-lg uppercase font-bold">
+                <p className="mt-14 font-avenir-bold tracking-[0.2em] text-neon-yellow text-lg md:text-2xl uppercase">
                   Alternative housing for an uncertain future.
                 </p>
               </div>
@@ -682,17 +682,18 @@ export function HeroSection() {
               style={{ opacity: currentZone > 0 ? 1 : 0, transition: "opacity 0.7s" }}
             >
               <div className="text-center px-4">
-                <p className="text-sm tracking-[0.25em] uppercase mb-6 font-heading text-neon-yellow/80">
+                <p className="text-base md:text-lg tracking-[0.4em] uppercase mb-8 font-avenir-bold text-neon-yellow/80">
                   chelle shock · collection
                 </p>
-                <h2 className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" style={{ fontSize: "clamp(2.5rem, 12vw, 9rem)" }}>
+                <h2 className="heading-xl text-neon-yellow text-shadow-neon uppercase tracking-tighter" style={{ fontSize: "clamp(3rem, 15vw, 12rem)" }}>
                   {zone.label}
                 </h2>
-                <p className="mt-8 font-heading tracking-[0.15em] text-neon-yellow body-md uppercase font-semibold">
+                <p className="mt-10 font-avenir-bold tracking-[0.25em] text-neon-yellow text-lg md:text-2xl uppercase">
                   {zone.subtitle}
                 </p>
               </div>
             </div>
+
 
 
             {/* Zone progress dots */}

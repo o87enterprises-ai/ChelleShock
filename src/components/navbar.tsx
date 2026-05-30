@@ -34,7 +34,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-xs font-bold font-heading uppercase tracking-[0.15em] transition-colors ${
+              className={`text-[11px] font-avenir-bold uppercase tracking-[0.2em] transition-colors ${
                 pathname === link.href || pathname.startsWith(link.href + "/")
                   ? "text-[#FF6633]"
                   : "text-gray-400 hover:text-white"
@@ -46,7 +46,7 @@ export function Navbar() {
           <Link href="/categories/doomsday">
             <Button
               size="sm"
-              className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold font-heading uppercase tracking-widest rounded-none px-6"
+              className="bg-[#FF6633] hover:bg-[#FF7744] text-black font-avenir-bold uppercase tracking-widest rounded-none px-6"
             >
               <ShoppingBag className="w-4 h-4 mr-1" />
               Shop
@@ -54,11 +54,12 @@ export function Navbar() {
           </Link>
           <Link
             href="/admin"
-            className="text-[10px] font-bold font-heading uppercase tracking-widest text-gray-600 hover:text-cyan-400 transition-colors border border-white/10 px-3 py-1.5 rounded-none"
+            className="text-[9px] font-avenir-bold uppercase tracking-widest text-gray-600 hover:text-cyan-400 transition-colors border border-white/10 px-3 py-1.5 rounded-none"
           >
             Admin
           </Link>
         </div>
+
 
 
         {/* Mobile hamburger */}

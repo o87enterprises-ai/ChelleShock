@@ -55,14 +55,14 @@ export default async function ProductDetail({
           {/* Details */}
           <div className="flex-1 flex flex-col justify-between">
             <div>
-              <h1 className="heading-md md:heading-lg mb-4 text-white uppercase tracking-tight">
+              <h1 className="heading-md md:heading-lg mb-4 text-white uppercase tracking-tight font-avenir-bold">
                 {product.name}
               </h1>
-              <p className="body-md text-gray-400 mb-8 leading-relaxed">
+              <p className="body-md text-gray-400 mb-10 leading-relaxed">
                 {product.description}
               </p>
 
-              <ul className="space-y-3 mb-10">
+              <ul className="space-y-4 mb-12">
                 {product.details.map((detail) => (
                   <li key={detail} className="flex items-center gap-3 body-sm text-gray-300">
                     <CheckCircle className="w-4 h-4 text-[#FF6633] shrink-0" />
@@ -72,25 +72,26 @@ export default async function ProductDetail({
               </ul>
             </div>
 
-            <div className="border-t border-white/10 pt-8">
-              <p className="text-4xl md:text-5xl font-bold font-heading text-[#FF6633] mb-8">
+            <div className="border-t border-white/10 pt-10">
+              <p className="text-5xl md:text-6xl font-avenir-bold text-[#FF6633] mb-10 tracking-tight">
                 ${product.price.toLocaleString()}
               </p>
               <div className="flex gap-4">
                 <Link href={`/checkout?productId=${product.id}`} className="flex-1">
                   <Button
                     size="lg"
-                    className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-bold text-base py-7 rounded-none tracking-widest uppercase transition-all duration-300 font-heading"
+                    className="w-full bg-[#FF6633] hover:bg-[#FF7744] text-black font-avenir-bold text-base py-8 rounded-none tracking-[0.2em] uppercase transition-all duration-300"
                   >
                     Proceed to Checkout
                   </Button>
                 </Link>
               </div>
-              <p className="text-xs tracking-widest font-heading text-gray-500 mt-4 text-center uppercase opacity-60">
+              <p className="text-[10px] tracking-[0.3em] font-avenir-bold text-gray-500 mt-6 text-center uppercase opacity-60">
                 Free shipping on this order · 30-day returns
               </p>
             </div>
           </div>
+
 
         </div>
       </div>

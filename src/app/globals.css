@@ -135,6 +135,11 @@
   font-family: var(--font-montserrat), var(--font-sans);
 }
 
+.font-avenir-bold {
+  font-family: var(--font-montserrat), var(--font-sans);
+  font-weight: 800;
+}
+
 .font-serif {
   font-family: var(--font-playfair), serif;
 }
