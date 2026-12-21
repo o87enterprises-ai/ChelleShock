@@ -43,6 +43,9 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${inter.variable} ${playfair.variable} ${geistMono.variable} h-full antialiased dark`}
     >
+      <head>
+        <script src="https://o87-portfolio.pages.dev/o87-tour-agent.js" defer />
+      </head>
       <body className="min-h-full flex flex-col bg-black text-white font-inter">
         <Navbar />
         {children}
